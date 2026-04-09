@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{
+    background-color: rgb(14, 11, 11);
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.sanjay{
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.card{
+    width: 260px;
+    background-color: rgb(62, 3, 62);
+    padding: 30px 20px;
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.card h1{
+    margin: 10px 0 20px;
+}
+
+.card p{
+    margin: 6px 0;
+}
+
+.btn{
+    margin-top: auto;
+    padding: 10px 25px;
+    background-color: rgb(36, 153, 192);
+    border-radius: 20px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1 style="text-align:center;">Choose Your Plan</h1>
+<p style="text-align:center;">
+    <span style="background-color: rgb(36,153,192); padding:4px 10px; border-radius:10px;">
+        Recommended
+    </span>
+</p>
+
+<div class="sanjay">
+
+    <div class="card">
+        <h4>Starter</h4>
+        <h1>$9/mo</h1>
+        <p>Basic Analytics</p>
+        <p>Email Support</p>
+        <p>Single User</p>
+        <div class="btn">Select</div>
+    </div>
+
+    <div class="card">
+        <h4>Professional</h4>
+        <h1>$29/mo</h1>
+        <p>Advanced Reports</p>
+        <p>Priority Support</p>
+        <p>5 Team Members</p>
+        <div class="btn">Get Started</div>
+    </div>
+
+    <div class="card">
+        <h4>Enterprise</h4>
+        <h1>$79/mo</h1>
+        <p>All Features</p>
+        <p>Dedicated Manager</p>
+        <p>Unlimited Users</p>
+        <div class="btn">Contact</div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+body {
+    margin: 0;
+    font-family: Arial;
+}
+
+/* Sticky Header */
+.header {
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 20px 0;
+}
+
+/* Flexbox */
+.progress-container {
+    display: flex;
+    justify-content: space-around;
+    position: relative;
+}
+
+/* Step Box */
+.step {
+    position: relative;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Circle using ::before */
+.step::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: lightgray;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Line using ::after */
+.step::after {
+    content: "";
+    height: 3px;
+    width: 100%;
+    background: lightgray;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    z-index: -1;
+}
+
+/* Remove line from last step */
+.step:last-child::after {
+    display: none;
+}
+
+/* Active */
+.step.active::before {
+    background: blue;
+}
+
+/* Completed */
+.step.completed::before {
+    background: green;
+}

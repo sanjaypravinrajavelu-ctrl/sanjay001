@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>🌾 Agro Care System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Agro Care System provides detailed plant disease symptoms and remedies with season-wise crop suggestions.">
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="48x48">
+
+
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+
+
+
+
+
+    <meta name="google-adsense-account" content="ca-pub-6779730867090115">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6779730867090115"
+        crossorigin="anonymous"></script>
+
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: rgb(244, 255, 244)
+        }
+
+        header {
+            background: rgb(46, 125, 0);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .logo-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: white;
+            padding: 4px;
+        }
+
+        footer {
+            background: rgb(46, 125, 50);
+            color: white;
+            text-align: center;
+            padding: 15px
+        }
+
+        nav {
+            margin-top: 6px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px
+        }
+
+        select,
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 16px
+        }
+
+        button {
+            background: rgb(46, 125, 50);
+            color: white;
+            border: none;
+            cursor: pointer
+        }
+
+        button:hover {
+            background: rgb(27, 94, 32)
+        }
+
+        .output {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgb(232, 245, 233);
+            border-radius: 6px;
+            line-height: 1.8
+        }
+
+        footer a {
+            text-decoration: none;
+            color: aliceblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-title">
+            <img src="logo.png" alt="Agro Care System Logo" class="logo">
+            <h1>Agro Care System</h1>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="about.html">About</a> |
+            <a href="privacy.html">Privacy Policy</a> |
+            <a href="terms.html">Terms & Conditions</a> |
+            <a href="feedback.html">Feedback</a>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <div class="card">
+            <h2>🌿 Remedies For Plant Disease</h2>
+            <select id="plant">
+                <option value="">-- Select Plant --</option>
+                <option value="Onion">🧅 Onion</option>
+                <option value="Coconut">🥥 Coconut</option>
+                <option value="Paddy">🌾 Paddy</option>
+                <option value="Mango">🥭 Mango</option>
+                <option value="Tomato">🍅 Tomato</option>
+                <option value="Banana">🍌 Banana</option>
+                <option value="Brinjal">🍆 Brinjal</option>
+                <option value="Potato">🥔 Potato</option>
+            </select>
+            <button onclick="findRemedy()">Find Details</button>
+            <div class="output" id="remedyResult"></div>
+        </div>
+
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6779730867090115"
+            data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+
+        <div class="card">
+            <h2>☀️🌧️❄️ Season-wise Crop Suggestion</h2>
+            <select id="season">
+                <option value="">-- Select Season --</option>
+                <option value="summer">Summer</option>
+                <option value="monsoon">Monsoon</option>
+                <option value="rainy">Rainy</option>
+                <option value="winter">Winter</option>
+            </select>
+
+            <select id="soil">
+                <option value="">-- Select Soil --</option>
+                <option value="Sandy">Sandy Soil</option>
+                <option value="Red">Red Soil</option>
+                <option value="Black">Black Soil</option>
+                <option value="Alluvial">Alluvial Soil</option>
+            </select>
+
+            <button onclick="suggestCrops()">Suggest Crops</button>
+            <div class="output" id="cropResult"></div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Agro Care System</p>
+        <p>
+            <a href="index.html">Home</a> |
+            <a href="about.html">About</a> |
+            <a href="privacy.html">Privacy Policy</a> |
+            <a href="terms.html">Terms & Conditions</a> |
+            <a href="feedback.html">Feedback</a>
+        </p>
+    </footer>
+
+    <script>
+        function findRemedy() {
+            const plant = document.getElementById("plant").value;
+            const r = document.getElementById("remedyResult");
+            if (!plant) { r.innerHTML = "⚠️ Please select a plant."; return; }
+
+            if (plant === "Onion") r.innerHTML = `
+🧅 <b>Purple Blotch – Onion</b><br><br>
+
+<b>🔍 Symptoms:</b><br>
+1. Small water-soaked spots appear on leaves.<br>
+2. Spots enlarge and turn purple or brown with yellow margins.<br>
+3. Leaf tips dry and bend downward.<br>
+4. Severe infection causes complete leaf drying.<br>
+5. Bulb size and yield are reduced.<br><br>
+
+<b>🛠️ Remedy & Control:</b><br>
+1. Remove and destroy infected leaves immediately.<br>
+2. Maintain proper plant spacing for air circulation.<br>
+3. Avoid overhead irrigation and water stagnation.<br>
+4. Spray neem oil every 7–10 days.<br>
+5. Apply Mancozeb or Chlorothalonil if severe.<br>
+6. Follow crop rotation and field sanitation.
+`;
+
+            else if (plant === "Coconut") r.innerHTML = `
+🥥 <b>Root Wilt – Coconut</b><br><br>
+
+<b>🔍 Symptoms:</b><br>
+1. Yellowing of older leaves.<br>
+2. Leaf drooping and loss of shine.<br>
+3. Reduced nut size and yield.<br>
+4. Weak crown and slow growth.<br><br>
+
+<b>🛠️ Remedy & Control:</b><br>
+1. Improve soil drainage to avoid waterlogging.<br>
+2. Apply organic manure and neem cake.<br>
+3. Provide balanced NPK fertilizers.<br>
+4. Remove severely affected palms.<br>
+5. Control insect vectors regularly.
+`;
+
+            else if (plant === "Paddy") r.innerHTML = `
+🌾 <b>Blast Disease – Paddy</b><br><br>
+
+<b>🔍 Symptoms:</b><br>
+1. Diamond-shaped grey lesions on leaves.<br>
+2. Neck blast causes panicle breakage.<br>
+3. Empty or partially filled grains.<br><br>
+
+<b>🛠️ Remedy & Control:</b><br>
+1. Use blast-resistant varieties.<br>
+2. Avoid excess nitrogen fertilizer.<br>
+3. Maintain proper water level.<br>
+4. Spray Tricyclazole at early stage.<br>
+5. Destroy infected residues after harvest.
+`;
+
+            else if (plant === "Mango") r.innerHTML = `
+🥭 <b>Powdery Mildew – Mango</b><br><br>
+
+<b>🔍 Symptoms:</b><br>
+1. White powdery coating on flowers.<br>
+2. Flower drop and poor fruit set.<br>
+3. Stunted fruit development.<br><br>
+
+<b>🛠️ Remedy & Control:</b><br>
+1. Prune trees for sunlight penetration.<br>
+2. Spray sulfur-based fungicides.<br>
+3. Avoid excess irrigation during flowering.<br>
+4. Remove infected parts promptly.
+`;
+
+            else if (plant === "Tomato") r.innerHTML = `
+🍅 <b>Leaf Curl Virus – Tomato</b><br><br>
+
+<b>🔍 Symptoms:</b><br>
+1. Upward curling of leaves.<br>
+2. Thickened veins and stunted growth.<br>
+3. Reduced flowering and yield.<br><br>
+
+<b>🛠️ Remedy & Control:</b><br>
+1. Control whiteflies using neem oil.<br>
+2. Install yellow sticky traps.<br>
+3. Remove infected plants early.<br>
+4. Maintain weed-free fields.
+`;
+
+            else if (plant === "Banana") r.innerHTML = `
+🍌 <b>Panama Wilt – Banana</b><br><br>
+
+<b>🔍 Symptoms:</b><br>
+1. Yellowing of older leaves.<br>
+2. Wilting and plant collapse.<br>
+3. Brown discoloration inside stem.<br><br>
+
+<b>🛠️ Remedy & Control:</b><br>
+1. Use disease-free suckers.<br>
+2. Improve drainage and avoid flooding.<br>
+3. Remove infected plants completely.<br>
+4. Practice crop rotation.
+`;
+
+            else if (plant === "Brinjal") r.innerHTML = `
+🍆 <b>Shoot & Fruit Borer – Brinjal</b><br><br>
+
+<b>🔍 Symptoms:</b><br>
+1. Wilting of shoots.<br>
+2. Holes on fruits with larval waste.<br>
+3. Market value loss.<br><br>
+
+<b>🛠️ Remedy & Control:</b><br>
+1. Remove infested shoots and fruits.<br>
+2. Use pheromone traps.<br>
+3. Spray neem-based insecticides.<br>
+4. Follow IPM practices.
+`;
+
+            else if (plant === "Potato") r.innerHTML = `
+🥔 <b>Late Blight – Potato</b><br><br>
+
+<b>🔍 Symptoms:</b><br>
+1. Brown water-soaked spots on leaves.<br>
+2. White fungal growth underside of leaves.<br>
+3. Tuber rotting during storage.<br><br>
+
+<b>🛠️ Remedy & Control:</b><br>
+1. Use certified seed potatoes.<br>
+2. Avoid overhead irrigation.<br>
+3. Spray copper fungicides early.<br>
+4. Ensure proper field drainage.
+`;
+        }
+
+        function suggestCrops() {
+            const s = document.getElementById("season").value;
+            const so = document.getElementById("soil").value;
+            const r = document.getElementById("cropResult");
+            if (!s || !so) { r.innerHTML = "⚠️ Select season and soil."; return; }
+            let c = "";
+            if (s === "summer" && so === "Sandy")
+                c = "Watermelon, Muskmelon, Groundnut, Cucumber, Bottle Gourd, Sunflower";
+
+            else if (s === "summer" && so === "Red")
+                c = "Tomato, Chilli, Brinjal, Cowpea, Green Gram, Okra";
+
+            else if (s === "summer" && so === "Black")
+                c = "Sunflower, Groundnut, Cotton, Maize, Sorghum, Castor";
+
+            else if (s === "summer" && so === "Alluvial")
+                c = "Maize, Pulses, Vegetables, Sugarcane, Rice (short duration), Fodder Crops";
+
+            else if ((s === "monsoon" || s === "rainy") && so === "Sandy")
+                c = "Bajra, Sesame, Groundnut, Maize, Cluster Bean, Cowpea";
+
+            else if ((s === "monsoon" || s === "rainy") && so === "Red")
+                c = "Ragi, Jowar, Pulses, Groundnut, Red Gram, Black Gram";
+
+            else if ((s === "monsoon" || s === "rainy") && so === "Black")
+                c = "Cotton, Soybean, Red Gram, Maize, Sorghum, Sunflower";
+
+            else if ((s === "monsoon" || s === "rainy") && so === "Alluvial")
+                c = "Rice, Sugarcane, Maize, Jute, Pulses, Oilseeds";
+
+            else if (s === "winter" && so === "Sandy")
+                c = "Mustard, Potato, Barley, Cumin, Coriander, Pea";
+
+            else if (s === "winter" && so === "Red")
+                c = "Pulses, Horse Gram, Bengal Gram, Safflower, Linseed, Lentil";
+
+            else if (s === "winter" && so === "Black")
+                c = "Wheat, Chickpea, Sunflower, Safflower, Sorghum, Linseed";
+
+            else if (s === "winter" && so === "Alluvial")
+                c = "Wheat, Gram, Mustard, Barley, Pea, Lentil";
+
+            r.innerHTML = "🌱 <b>Recommended Crops:</b><br>" + c;
+        }
+    </script>
+
+</body>
+
+</html>

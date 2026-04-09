@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics Dashboard</title>
+
+<style>
+    body {
+        margin: 0;
+        background-color: black;
+        font-family: Arial, sans-serif;
+        color: black;
+    }
+
+    .dashboard {
+        display: flex;
+        height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 300px;
+        background-color: gray;
+        padding: 20px;
+    }
+
+    .sidebar h1 {
+        margin-bottom: 30px;
+    }
+
+    .sidebar ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .sidebar li {
+        margin: 15px 0;
+        cursor: pointer;
+    }
+
+    /* Main Content */
+    .main {
+        flex: 1;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    /* Cards */
+    .card {
+        background-color: aqua;
+        border-radius: 10px;
+        padding: 10px 15px;
+    }
+
+    .small {
+        width: 200px;
+        height: 50px;
+    }
+
+    .wide {
+        width: 400px;
+        height: 50px;
+    }
+
+    .tall {
+        width: 350px;
+        height: 500px;
+    }
+
+    /* Layout sections */
+    .top-cards {
+        display: flex;
+        gap: 20px;
+    }
+
+    .bottom-cards {
+        display: flex;
+        gap: 40px;
+        margin-top: 40px;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h1>Analytics</h1>
+        <ul>
+            <li>Overview</li>
+            <li>Reports</li>
+            <li>Users</li>
+            <li>Settings</li>
+        </ul>
+    </div>
+
+    <!-- Main Section -->
+    <div class="main">
+
+        <div class="top-cards">
+            <div class="card small">Users</div>
+            <div class="card small">Revenue</div>
+        </div>
+
+        <div class="card wide">Growth</div>
+
+        <div class="bottom-cards">
+            <div class="card tall">Activity Feed</div>
+            <div class="card tall">System Health</div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
